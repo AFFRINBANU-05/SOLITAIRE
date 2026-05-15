@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Ocean Solitaire</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated ocean background layers -->
+  <div class="ocean-bg">
+    <div class="bubble-layer" id="bubbles"></div>
+    <div class="caustic-overlay"></div>
+    <div class="depth-gradient"></div>
+  </div>
+
+  <!-- Swirl vortex canvas for drag animation -->
+  <canvas id="vortexCanvas"></canvas>
+
+  <header class="game-header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">🌊</span>
+        <span class="logo-text">Deep Ocean Solitaire</span>
+      </div>
+    </div>
+    <div class="header-center">
+      <div class="score-panel">
+        <div class="stat-box">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="scoreDisplay">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">MOVES</span>
+          <span class="stat-value" id="movesDisplay">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">TIME</span>
+          <span class="stat-value" id="timerDisplay">00:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-ocean" id="newGameBtn">⚓ New Game</button>
+      <button class="btn-ocean btn-undo" id="undoBtn">↩ Undo</button>
+    </div>
+  </header>
+
+  <main class="game-area">
+    <!-- Top row: stock, waste, spacers, foundations -->
+    <div class="top-row">
+      <div class="pile stock-pile" id="stock" title="Click to draw cards">
+        <div class="pile-label">STOCK</div>
+        <div class="card-back-placeholder">🌊</div>
+      </div>
+      <div class="pile waste-pile" id="waste">
+        <div class="pile-label">WASTE</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="pile foundation-pile" id="foundation-0" data-suit="♠" data-foundation="0">
+        <div class="pile-label">♠</div>
+      </div>
+      <div class="pile foundation-pile" id="foundation-1" data-suit="♥" data-foundation="1">
+        <div class="pile-label">♥</div>
+      </div>
+      <div class="pile foundation-pile" id="foundation-2" data-suit="♦" data-foundation="2">
+        <div class="pile-label">♦</div>
+      </div>
+      <div class="pile foundation-pile" id="foundation-3" data-suit="♣" data-foundation="3">
+        <div class="pile-label">♣</div>
+      </div>
+    </div>
+
+    <!-- Tableau columns -->
+    <div class="tableau-row" id="tableau">
+      <div class="tableau-col" id="col-0" data-col="0"></div>
+      <div class="tableau-col" id="col-1" data-col="1"></div>
+      <div class="tableau-col" id="col-2" data-col="2"></div>
+      <div class="tableau-col" id="col-3" data-col="3"></div>
+      <div class="tableau-col" id="col-4" data-col="4"></div>
+      <div class="tableau-col" id="col-5" data-col="5"></div>
+      <div class="tableau-col" id="col-6" data-col="6"></div>
+    </div>
+  </main>
+
+  <!-- Win overlay -->
+  <div class="win-overlay" id="winOverlay">
+    <div class="win-box">
+      <div class="win-fish">🐋</div>
+      <h1 class="win-title">YOU WIN!</h1>
+      <p class="win-sub">The ocean depths bow to you</p>
+      <div class="win-stats">
+        <div class="win-stat"><span>Score</span><strong id="winScore">0</strong></div>
+        <div class="win-stat"><span>Moves</span><strong id="winMoves">0</strong></div>
+        <div class="win-stat"><span>Time</span><strong id="winTime">00:00</strong></div>
+      </div>
+      <button class="btn-ocean btn-big" id="playAgainBtn">🌊 Play Again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="animation.js"></script>
+</body>
+</html>
